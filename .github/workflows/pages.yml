@@ -1,0 +1,48 @@
+# Publishes the static site to GitHub Pages.
+# In the repo: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Collect site files
+        run: |
+          mkdir -p _site/fonts _site/icons
+          cp index.html styles.css app.js sw.js manifest.webmanifest favicon.svg _site/
+          cp fonts/Creepster-Regular.woff2 fonts/ShareTechMono-Regular.woff2 _site/fonts/
+          cp fonts/Creepster-OFL.txt fonts/ShareTechMono-OFL.txt _site/fonts/
+          cp icons/*.png _site/icons/
+          touch _site/.nojekyll
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07060c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Ghost Hunter: a phone page for EVP recordings, a live microphone spectrum, and a magnetic-field meter.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ghost Hunter">
+  <title>Ghost Hunter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <svg class="ghost" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="currentColor" d="M32 4c-13 0-22 10-22 24v28l8-7 7 7 7-8 7 8 7-7 8 7V28C54 14 45 4 32 4z"/>
+        <circle cx="23" cy="30" r="3.4" fill="#07060c"/>
+        <circle cx="41" cy="30" r="3.4" fill="#07060c"/>
+        <ellipse cx="32" cy="40" rx="3.4" ry="4.4" fill="#07060c"/>
+      </svg>
+      <h1>Ghost Hunter</h1>
+      <p class="tagline">EVP · EMF · SPECTRUM</p>
+    </header>
+
+    <button id="start-btn" type="button" aria-pressed="false">Start hunt</button>
+    <p id="session-status" class="status" role="status">Tap Start hunt. The microphone and sensors stay off until you do.</p>
+
+    <section class="panel" aria-labelledby="loud-label">
+      <h2 id="loud-label">Loudness</h2>
+      <p class="readout loud-readout"><span id="db-value">—</span><span class="unit">dB</span></p>
+      <div class="meter" aria-hidden="true"><div id="db-meter"></div></div>
+      <p class="hint">0 is as loud as the mic can take. A quieter room is a larger negative number.</p>
+      <p id="mic-message" class="help" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="spec-label">
+      <h2 id="spec-label">Spectrum</h2>
+      <canvas id="spectrum" width="720" height="360" aria-hidden="true"></canvas>
+      <div class="axis" aria-hidden="true"><span>Low</span><span>High · 8 kHz</span></div>
+      <p class="freq">Dominant <span id="dominant">—</span> Hz</p>
+    </section>
+
+    <section class="panel" id="emf-panel" aria-labelledby="emf-label">
+      <h2 id="emf-label">Magnetic field</h2>
+      <canvas id="gauge" width="720" height="420" aria-hidden="true"></canvas>
+      <p class="readout emf-readout"><span id="emf-value">—</span><span class="unit">µT</span></p>
+      <p id="emf-delta" class="hint">The dial arms when you start the hunt.</p>
+      <button id="calibrate-btn" type="button" disabled>Calibrate / zero</button>
+      <p id="mag-message" class="help" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="rec-label">
+      <h2 id="rec-label">EVP recorder</h2>
+      <button id="record-btn" type="button" disabled aria-pressed="false">Record</button>
+      <p id="timer" class="timer">00:00</p>
+      <p id="record-hint" class="hint">Start the hunt, then record. Clips stay on this phone.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="clips-label">
+      <h2 id="clips-label">Saved clips</h2>
+      <p id="clips-empty" class="hint">No EVP clips yet.</p>
+      <ul id="clip-list"></ul>
+      <p id="clips-message" class="help" hidden></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
